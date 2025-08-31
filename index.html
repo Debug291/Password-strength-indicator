@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Magic Password Strength Indicator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="page">
+    <section class="card" aria-labelledby="title">
+      <h1 id="title">✨ Magical Password Strength</h1>
+
+      <label for="password" class="lbl">Enter password</label>
+      <div class="pwd-row">
+        <input
+          id="password"
+          class="pwd-input"
+          type="password"
+          aria-describedby="strengthText entropyText tips"
+          placeholder="Type a strong password..."
+          autocomplete="new-password"
+        />
+        <button id="toggle" class="icon-btn" aria-label="Show password" title="Show / hide">
+          👁️
+        </button>
+        <button id="copyBtn" class="icon-btn" aria-label="Copy password" title="Copy">
+          📋
+        </button>
+      </div>
+
+      <div class="meter" aria-hidden="false">
+        <div id="meterBar" class="meter-bar"></div>
+        <div id="meterGlow" class="meter-glow"></div>
+      </div>
+
+      <div class="info-row">
+        <div id="strengthText" class="strength-text" aria-live="polite">Strength: —</div>
+        <div id="entropyText" class="entropy-text">Entropy: — bits</div>
+      </div>
+
+      <ul id="tips" class="tips" aria-live="polite">
+        <li id="tip-length">Use at least 12 characters</li>
+        <li id="tip-lower">Add lowercase letters</li>
+        <li id="tip-upper">Add uppercase letters</li>
+        <li id="tip-number">Add numbers</li>
+        <li id="tip-symbol">Add special characters</li>
+      </ul>
+
+      <div class="magic-canvas" aria-hidden="true">
+        <canvas id="sparkle"></canvas>
+      </div>
+
+      <footer class="footer">
+        <small>Pro tip: longer + varied characters = stronger password 🔐</small>
+      </footer>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
